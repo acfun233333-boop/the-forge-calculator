@@ -1,0 +1,8 @@
+{
+  "name": "the-forge-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+  }
+}

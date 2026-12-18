@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Forge Calculator — Roblox Ore Multiplier &amp; Traits</title>
+  <meta name="description" content="Free Roblox The Forge Ore &amp; Weapon Multiplier Calculator. Combine 29+ ores, check 10%-30% passive trait thresholds, and predict weapon or armor tiers.">
+  <meta name="keywords" content="roblox the forge calculator, the forge ore calculator, the forge weapon multiplier calculator, the forge armor recipes, the forge ore traits, darkryte recipe">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/the-forge-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Forge Calculator — Roblox Ore Multiplier &amp; Traits">
+  <meta property="og:description" content="Simulate weapon and armor ore recipes in Roblox The Forge with weighted multipliers, exact 10%–30% trait activation thresholds, and tier probabilities.">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/the-forge-calculator/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/the-forge-calculator/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Forge Calculator — Roblox Ore Multiplier &amp; Traits">
+  <meta name="twitter:description" content="Combine 29+ ores, hit the exact 30% max passive trait threshold, and test meta Colossal Sword and Darkryte armor builds.">
+  <meta name="twitter:image" content="https://acfun233333-boop.github.io/the-forge-calculator/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#12100e">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Roblox The Forge Ore & Weapon Multiplier Calculator",
+        "url": "https://acfun233333-boop.github.io/the-forge-calculator/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free ore multiplier, 10%-30% passive trait threshold, and weapon/armor forging tier calculator for Roblox The Forge."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are ore multipliers calculated in Roblox The Forge?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Forge calculates your item's combined multiplier as the weighted average of every ore tossed into the crucible: Sum(Ore Count × Ore Multiplier) divided by Total Ores, then scaled by your forging minigame quality." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much ore do I need to activate passive traits in The Forge?",
+            "acceptedAnswer": { "@type": "Answer", "text": "An ore's passive trait activates starting at 10% of the total ore count in your recipe and scales up to 100% maximum potency at 30% composition. Going above 30% does not increase the trait strength further." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="The Forge Calculator icon" width="26" height="26">
+        <span>The Forge Calculator</span>
+        <span class="badge">29+ Ores · Traits</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Calculator</a>
+        <a href="best-weapon-recipes.html">Best Weapons</a>
+        <a href="best-armor-recipes.html">Best Armor</a>
+        <a href="all-ore-multipliers-traits.html">All Ore Traits</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="forge-shell">
+      <div class="hero-head">
+        <div>
+          <h1>Roblox The Forge Ore &amp; Weapon Multiplier Calculator</h1>
+          <p class="bluf">
+            <strong>Test any 4-ore crucible recipe before wasting rare Mythical ores.</strong> Calculate exact weighted ore multipliers, check <strong>10%–30% passive trait activation</strong> for Darkryte, Magmaite, Fireite, Eye Ore &amp; Rivalite, and estimate Weapon or Armor crafting tiers.
+          </p>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Forging Type">
+          <button type="button" class="mode-tab active" data-mode="weapon">⚔️ Weapon</button>
+          <button type="button" class="mode-tab" data-mode="armor">🛡️ Armor</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="presetRow">
+        <span class="preset-label">Meta Recipes:</span>
+      </div>
+
+      <div class="grid-main">
+        <div class="panel">
+          <h2>
+            <span>1. Crucible Ore Slots (Up to 4 Types)</span>
+            <button type="button" class="btn-secondary" id="clearSlotsBtn" style="padding:5px 10px;font-size:0.78rem;">Clear Crucible</button>
+          </h2>
+
+          <div class="slot-list" id="slotList"></div>
+
+          <div class="section-sub">Quick-Add Ore (Click to +1 / Fill Slot)</div>
+          <div class="ore-picker-bar">
+            <input id="oreSearch" class="input" type="search" placeholder="Search ore or trait (e.g. Darkryte, Magmaite, Crit, Burn, Vitality)...">
+          </div>
+          <div class="ore-grid" id="oreGrid"></div>
+        </div>
+
+        <div class="panel result-sticky">
+          <h2>2. Forge Output &amp; Trait Checks</h2>
+          <div class="mult-banner">
+            <div class="mult-kicker">Weighted Ore Multiplier</div>
+            <div class="mult-main" id="resAvgMult">4.48x</div>
+            <div class="mult-sub" id="resEffMult">Effective at 100% Forge Quality: 4.48x</div>
+          </div>
+
+          <div class="stat-pair">
+            <div class="stat-box">
+              <div class="s-lbl">Total Crucible Ores</div>
+              <div class="s-val" id="resTotalOres">16 Ores</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-lbl">Power Index</div>
+              <div class="s-val" id="resEstPower">~88 DMG</div>
+            </div>
+          </div>
+
+          <div class="quality-box">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+              <span>Forging Minigame Quality</span>
+              <span id="qualityVal" style="color:var(--gold);">100% (Masterwork)</span>
+            </div>
+            <input id="qualitySlider" type="range" min="40" max="100" step="1" value="100" aria-label="Forging Quality Percentage">
+          </div>
+
+          <div class="section-sub">Passive Ore Traits (10% Min · 30% Max)</div>
+          <div class="trait-list" id="traitList"></div>
+
+          <div class="section-sub">Estimated Forged Class Chances</div>
+          <div class="chance-list" id="chanceList"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copyRecipeBtn">📋 Copy Recipe</button>
+            <button type="button" class="btn-secondary" id="shareRecipeBtn">🔗 Share Link</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Adsterra Native Banner (Below tool for clean UX) -->
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>Top Endgame Ores &amp; Passive Trait Multipliers</h2>
+      <p>Keep every trait ore right around <strong>30% of your total crucible count</strong> to unlock 100% passive strength while fitting up to three full traits in one endgame craft:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ore</th><th>Multiplier</th><th>Best Slot</th><th>Max Trait Effect (at ≥30% Composition)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Galaxite</strong></td><td>11.5×</td><td>Weapon / Armor</td><td>Pure multiplier monster (no passive trait)</td></tr>
+            <tr><td><strong>Darkryte</strong></td><td>6.3×</td><td>Armor</td><td>15% chance to turn into shadow and completely dodge damage</td></tr>
+            <tr><td><strong>Demonite</strong></td><td>5.5×</td><td>Armor</td><td>25% chance to burn attackers on hit</td></tr>
+            <tr><td><strong>Magmaite</strong></td><td>5.0×</td><td>Weapon</td><td>35% chance to trigger 50% weapon DMG AoE explosion</td></tr>
+            <tr><td><strong>Lightite</strong></td><td>4.6×</td><td>Armor</td><td>+15% Movement Speed boost</td></tr>
+            <tr><td><strong>Fireite</strong></td><td>4.5×</td><td>Weapon</td><td>30% chance to inflict 20% weapon DMG Burn over 2 seconds</td></tr>
+            <tr><td><strong>Eye Ore</strong></td><td>4.0×</td><td>Weapon / Armor</td><td>+15% Weapon Damage (tradeoff: -10% Max Health)</td></tr>
+            <tr><td><strong>Mythril</strong></td><td>3.5×</td><td>Armor</td><td>+15% Max Health / Vitality</td></tr>
+            <tr><td><strong>Rivalite</strong></td><td>3.33×</td><td>Weapon</td><td>+20% Critical Hit Chance</td></tr>
+            <tr><td><strong>Uranium</strong></td><td>3.0×</td><td>Armor</td><td>AoE radiation dealing 5% Max HP to nearby enemies</td></tr>
+            <tr><td><strong>Obsidian</strong></td><td>2.35×</td><td>Armor</td><td>+30% Vitality / Defense boost</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;"><a href="all-ore-multipliers-traits.html">View all 29 ores, mining locations &amp; full trait list →</a></p>
+    </section>
+
+    <section class="card">
+      <h2>The Forge Build Guides &amp; Meta Recipes</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="best-weapon-recipes.html">
+          <strong>⚔️ Best Weapon Recipes (2026 Meta)</strong>
+          <span>Exact ore ratios for Colossal Sword, Katana &amp; Great Axe burst DPS builds.</span>
+        </a>
+        <a class="guide-link" href="best-armor-recipes.html">
+          <strong>🛡️ Best Endgame Armor Recipes</strong>
+          <span>Darkryte dodge, Demonite burn, Obsidian tank &amp; Uranium AoE armor sets.</span>
+        </a>
+        <a class="guide-link" href="all-ore-multipliers-traits.html">
+          <strong>⛏️ All 29 Ore Multipliers &amp; Traits</strong>
+          <span>Complete drop zones, rarity tiers, and exact 10%–30% trait math.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>Why is 30% the magic number in Roblox The Forge?</summary>
+        <p>Passive traits start working at 10% ore share and reach their full cap at 30%. Splitting a 30-ore recipe into 10 + 10 + 10 (33.3% each) lets you max out three completely different passive traits on a single piece of gear.</p>
+      </details>
+      <details>
+        <summary>Does putting Armor-only ores like Darkryte into a Weapon give the dodge passive?</summary>
+        <p>No—Darkryte still contributes its massive 6.3× multiplier to your weapon's base damage average, but its shadow dodge trait only activates on Armor pieces. Our calculator flags mismatched traits automatically.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>More Free Roblox &amp; Gaming Calculators</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="https://acfun233333-boop.github.io/grow-a-garden-calculator/">
+          <strong>🌱 Grow a Garden Mutation Calculator</strong>
+          <span>Stack Rainbow 50×, Shocked 100×, Celestial &amp; Disco multipliers with WFL trade checker.</span>
+        </a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-anvil-order/">
+          <strong>⚒️ Minecraft Anvil Order Calculator</strong>
+          <span>Lowest-XP binary merge tree for God Swords &amp; Boots without "Too Expensive!".</span>
+        </a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/snowman-smash/">
+          <strong>☃️ Snowman Smash Browser Game</strong>
+          <span>Free 60fps physics ragdoll holiday sandbox with 12 unlockable weapons.</span>
+        </a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/krillion-practice/">
+          <strong>🦐 Krillion 25s Rarity Trivia</strong>
+          <span>Beat the 25-second timer with obscure +100 rarity answers across 12 lists.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>&copy; 2026 The Forge Calculator. Unofficial Roblox fan utility; not affiliated with Roblox Corporation.</div>
+        <div><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

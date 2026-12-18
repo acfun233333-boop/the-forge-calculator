@@ -8,6 +8,8 @@
 
 ## Canonical URLs
 - Live Crucible Calculator: https://acfun233333-boop.github.io/the-forge-calculator/
+- Spanish Calculator (ES): https://acfun233333-boop.github.io/the-forge-calculator/es/
+- Portuguese Calculator (PT-BR): https://acfun233333-boop.github.io/the-forge-calculator/pt/
 - Best Weapon Recipes (2026 Meta): https://acfun233333-boop.github.io/the-forge-calculator/best-weapon-recipes.html
 - Best Endgame Armor Recipes: https://acfun233333-boop.github.io/the-forge-calculator/best-armor-recipes.html
 - Darkryte Armor Recipe Guide: https://acfun233333-boop.github.io/the-forge-calculator/darkryte-armor-recipe-guide.html

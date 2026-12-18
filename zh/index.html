@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox The Forge 锻造矿石倍率与 30% 特性上限计算器 (2026)</title>
+  <meta name="description" content="免费 Roblox The Forge 矿石配比与 10%–30% 被动特性阈值计算器。支持 Darkryte、Magmaite、Fireite、Galaxite 11.5x 等 29+ 矿石加权倍率与武器/防具锻造概率模拟。">
+  <meta name="keywords" content="the forge 计算器, roblox the forge 配方, darkryte 防具配方, magmaite 武器配比, 30% 特性上限">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/the-forge-calculator/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/the-forge-calculator/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/the-forge-calculator/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/the-forge-calculator/pt/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/the-forge-calculator/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://acfun233333-boop.github.io/the-forge-calculator/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/the-forge-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Roblox The Forge 矿石倍率与 30% 特性上限计算器">
+  <meta property="og:description" content="下炉前先模拟 4 槽矿石配比：精确计算加权倍率、10%激活/30%满级被动特性与装备锻造概率。">
+  <meta property="og:url" content="https://acfun233333-boop.github.io/the-forge-calculator/zh/">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/the-forge-calculator/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#12100e">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Roblox The Forge 矿石倍率与特性计算器","inLanguage":"zh-CN","url":"https://acfun233333-boop.github.io/the-forge-calculator/zh/","applicationCategory":"GameApplication","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"免费 Roblox The Forge 矿石加权倍率、10%-30% 被动特性上限检测与武器/防具出货概率计算器。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"The Forge 为什么说矿石占比超过 30% 就是浪费？","acceptedAnswer":{"@type":"Answer","text":"被动特性在矿石占比达到 10% 时解锁，达到 30% 时即达 100% 满额效果。超出 30% 不会再提升特性强度，因此采用 10+10+10（各 33.3%）配比就能在单件装备上同时拉满 3 个顶级特性。"}},{"@type":"Question","name":"Darkryte 放进武器里能触发闪避特性吗？","acceptedAnswer":{"@type":"Answer","text":"不能。Darkryte 的 6.3× 倍率会参与武器基础伤害计算，但 15% 暗影闪避被动仅对防具（Armor）生效。"}}]}]}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="../assets/favicon.svg" alt="The Forge 计算器" width="26" height="26">
+        <span>The Forge 锻造计算器</span>
+        <span class="badge">中文 · 29+矿石</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../index.html">EN</a>
+        <a href="../es/index.html">ES</a>
+        <a href="../pt/index.html">PT</a>
+        <a href="../ja/index.html">日本語</a>
+        <a href="index.html" class="active">中文</a>
+        <a href="../best-weapon-recipes.html">毕业武器(EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="forge-shell">
+      <div class="hero-head">
+        <div>
+          <h1>Roblox The Forge 矿石倍率、30% 特性上限与锻造概率计算器</h1>
+          <p class="bluf"><strong>别在熔炉里白白浪费稀有的神话矿石！实时模拟 4 槽矿石配比、加权平均倍率、10% 激活 / 30% 满额被动特性（Darkryte / Magmaite / Fireite / Eye Ore / Rivalite）以及武器与防具的出货概率。</strong></p>
+        </div>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="weapon">⚔️ 武器 (Weapon)</button>
+          <button type="button" class="mode-tab" data-mode="armor">🛡️ 防具 (Armor)</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="presetRow"><span class="preset-label">版本热门毕业配方：</span></div>
+
+      <div class="grid-main">
+        <div class="panel">
+          <h2>
+            <span>1. 熔炉 4 槽矿石配比</span>
+            <button type="button" class="btn-secondary" id="clearSlotsBtn" style="padding:5px 10px;font-size:0.78rem;">清空重选</button>
+          </h2>
+          <div class="slot-list" id="slotList"></div>
+          <div class="section-sub">点击快速添加矿石（每次 +1）</div>
+          <div class="ore-picker-bar"><input id="oreSearch" class="input" type="search" placeholder="搜索矿石或特性 (Darkryte, Magmaite, Crit, Burn...)"></div>
+          <div class="ore-grid" id="oreGrid"></div>
+        </div>
+
+        <div class="panel result-sticky">
+          <h2>2. 倍率预测与 30% 特性检测</h2>
+          <div class="mult-banner">
+            <div class="mult-kicker">加权平均矿石倍率</div>
+            <div class="mult-main" id="resAvgMult">4.48x</div>
+            <div class="mult-sub" id="resEffMult">100% 品质有效倍率：4.48x</div>
+          </div>
+          <div class="stat-pair">
+            <div class="stat-box"><div class="s-lbl">投入矿石总数</div><div class="s-val" id="resTotalOres">16 Ores</div></div>
+            <div class="stat-box"><div class="s-lbl">预估战力/伤害</div><div class="s-val" id="resEstPower">~88 DMG</div></div>
+          </div>
+          <div class="quality-box">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+              <span>锻造小游戏品质</span>
+              <span id="qualityVal" style="color:var(--gold);">100% (Masterwork)</span>
+            </div>
+            <input id="qualitySlider" type="range" min="40" max="100" step="1" value="100" aria-label="锻造品质">
+          </div>
+          <div class="section-sub">被动特性判定（10% 解锁 · 30% 满上限）</div>
+          <div class="trait-list" id="traitList"></div>
+          <div class="section-sub">预估锻造装备类型概率</div>
+          <div class="chance-list" id="chanceList"></div>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copyRecipeBtn">📋 复制配方</button>
+            <button type="button" class="btn-secondary" id="shareRecipeBtn">🔗 分享链接</button>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+
+    <section class="card">
+      <h2>3 满特性毕业配方速查表（10+10+10 各占 33.3%）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>流派名称</th><th>矿石配比</th><th>平均倍率</th><th>拉满的 3 项被动特性</th></tr></thead>
+          <tbody>
+            <tr><td><strong>巨剑 Boss 爆发流</strong></td><td>Magmaite 10 + Fireite 10 + Eye Ore 10 (30矿)</td><td>4.50×</td><td>35% 范围爆炸 + 30% 灼烧 + 武器伤害 +15%</td></tr>
+            <tr><td><strong>Darkryte 暗影免伤甲</strong></td><td>Darkryte 10 + Demonite 10 + Mythril 10 (30矿)</td><td>5.10×</td><td>15% 完全闪避 + 25% 反伤灼烧 + 生命 +15%</td></tr>
+            <tr><td><strong>Galaxite 11.5× 混伤神剑</strong></td><td>Galaxite 12 + Magmaite 9 + Eye Ore 9 (30矿)</td><td>7.30×</td><td>超高面板倍率 + 35% 爆炸 + 伤害 +15%</td></tr>
+            <tr><td><strong>中期零神话高性价比刀</strong></td><td>Eye Ore 4 + Rivalite 4 + Ruby 4 (12矿)</td><td>3.43×</td><td>武器伤害 +15% + 暴击率 +20%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🎮 更多中文版免费游戏计算器</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/"><strong>💰 Robux 30% 税率与 2026 DevEx</strong><span>游戏通行证反推定价与人民币/美元换算</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/grow-a-garden-calculator/zh/"><strong>🌱 Roblox 种植花园变异价值计算器</strong><span>彩虹 50x + 雷击 100x + WFL 防骗对比</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/minecraft-anvil-order/zh/"><strong>⚒️ 我的世界 1.21+ 铁砧附魔顺序</strong><span>1.21 重锤与神装避开 39 级上限</span></a>
+        <a class="guide-link" href="https://acfun233333-boop.github.io/snowman-smash/zh/"><strong>☃️ 砸雪人物理小游戏</strong><span>免费 60fps 浏览器解压沙盒</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>&copy; 2026 The Forge 锻造计算器。独立玩家工具，与 Roblox 无关。</div>
+        <div><a href="../index.html">EN</a> · <a href="../ja/index.html">日本語</a> · <a href="index.html">中文</a> · <a href="../es/index.html">ES</a> · <a href="../pt/index.html">PT</a> · <a href="../privacy.html">Privacy</a></div>
+      </div>
+    </footer>
+  </main>
+  <script src="../data.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

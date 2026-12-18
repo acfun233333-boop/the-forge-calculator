@@ -19,3 +19,4 @@
 - Midgame Budget Recipes (No Mythicals): https://acfun233333-boop.github.io/the-forge-calculator/midgame-budget-forge-recipes.html
 - All 29 Ore Multipliers & Traits: https://acfun233333-boop.github.io/the-forge-calculator/all-ore-multipliers-traits.html
 - Source Repository: https://github.com/acfun233333-boop/the-forge-calculator
+- Japanese Version (日本語): https://acfun233333-boop.github.io/the-forge-calculator/ja/
